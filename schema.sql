@@ -1,6 +1,3 @@
-CREATE DATABASE ufc_pipeline;
-USE ufc_pipeline;
-
 CREATE TABLE weight_classes (
   id INT PRIMARY KEY NOT NULL AUTO_INCREMENT,
   name VARCHAR(100) NOT NULL
