@@ -22,4 +22,9 @@ with engine.connect() as connection:
     for row in result:
         print(row)
 
-print(transform.weight_df.head())
+transform.weight_df.to_sql('weight_classes', engine, if_exists='append', index=False)
+transform.fighter_df.to_sql('fighters', engine, if_exists='append', index=False)
+transform.events_df_final.to_sql('events', engine, if_exists='append', index=False)
+transform.fights_df_final.to_sql('fights', engine, if_exists='append', index=False)
+transform.rankings_df_final.to_sql('rankings', engine, if_exists='append', index=False)
+print(transform.rankings_df_final.columns.tolist())

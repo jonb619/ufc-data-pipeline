@@ -37,7 +37,7 @@ CREATE TABLE fights (
 CREATE TABLE rankings (
   fighter_id INT NOT NULL,
   weight_class_id INT NOT NULL,
-  rank_position VARCHAR(50),
+  rank_position INT,
   date DATE NOT NULL,
   FOREIGN KEY (fighter_id) REFERENCES fighters(id),
   FOREIGN KEY (weight_class_id) REFERENCES weight_classes(id)
