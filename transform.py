@@ -27,10 +27,12 @@ title_check = title_check.reset_index()
 merged_df = pd.merge(events_df, title_check, on=['date', 'location'], how='left')
 merged_df = merged_df.rename(columns={'title_bout_y': 'has_title_fight'})
 merged_df = merged_df.drop(columns=['title_bout_x'])
-merged_df['event_type'] = 'Unknown'
-merged_df['name'] = 'Unknown'
-merged_df['id'] = list(range(1,len(merged_df['name']) + 1))
-events_df_final = merged_df[['id', 'name', 'date', 'event_type']].copy()
+events_source = pd.read_csv("raw_data/event.csv")
+merged_with_names = pd.merge(merged_df, events_source[['event_name', 'date', 'location']], on=['date', 'location'], how='left')
+merged_with_names['event_type'] = np.where(merged_with_names['event_name'].str.startswith('UFC Fight Night'), 'Fight Night', 'Numbered Event')
+merged_with_names = merged_with_names.rename(columns={'event_name': 'name'})
+merged_with_names['id'] = list(range(1,len(merged_with_names['name']) + 1))
+events_df_final = merged_with_names[['id', 'name', 'date', 'event_type']].copy()
 events_df_final = events_df_final.rename(columns={'date': 'event_date'})
 
 
@@ -50,7 +52,7 @@ fights_df = fights_df.rename(columns={'R_fighter_id': 'fighter1_id', 'B_fighter_
 weight_df_renamed = weight_df.rename(columns={'name': 'weight_class'})
 fights_df = pd.merge(fights_df, weight_df_renamed, on='weight_class', how='left')
 fights_df = fights_df.rename(columns={'id': 'weight_class_id'})
-events_search = merged_df[['date', 'location', 'id']]
+events_search = merged_with_names[['date', 'location', 'id']]
 fights_df = pd.merge(fights_df, events_search, on=['date', 'location'], how='left')
 fights_df = fights_df.rename(columns={'id': 'event_id'})
 fights_df = fights_df.rename(columns={'finish': 'method', 'finish_round': 'round', 'finish_round_time': 'time'})
