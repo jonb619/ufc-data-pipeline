@@ -19,7 +19,7 @@ Python (pandas, SQLAlchemy), MySQL, Docker, AWS RDS, Tableau Public
 
 ## Dashboard
 
-[https://public.tableau.com/app/profile/jonathan.barrientos.arriaza/viz/UFCDataPiplineDashboard/Dashboard1?publish=yes]
+https://public.tableau.com/app/profile/jonathan.barrientos.arriaza/viz/UFCDataPiplineDashboard/Dashboard1?publish=yes
 
 The dashboard answers three questions:
 - Has fight activity by weight class increased over time?
