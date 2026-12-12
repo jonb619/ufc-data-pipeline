@@ -13,7 +13,7 @@ An ETL pipeline that ingests historical UFC fight data up to early 2026. Cleans 
 4. **Host** — database containerized locally with Docker for development, then migrated to AWS RDS (MySQL) for persistent cloud hosting.
 5. **Visualize** — Tableau Public dashboard connects to exported views of the data to answer specific hypotheses about the sport.
 
-## Tech Stack
+## Tools Used
 
 Python (pandas, SQLAlchemy), MySQL, Docker, AWS RDS, Tableau Public
 
